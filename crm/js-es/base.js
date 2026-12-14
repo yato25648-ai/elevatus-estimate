@@ -229,7 +229,7 @@
   function armazon() {
     const yo = C.yo();
     document.querySelector('#raiz').innerHTML = `<div class="app">
-      <aside class="lateral"><div class="marca"><img src="img/emblema_ev.png" alt=""><div class="marca-t"><b>ELEVATUS</b><span>CONSTRUCTION · CRM</span></div></div><nav></nav><button class="idioma" type="button" onclick="EVlang()">English</button>
+      <aside class="lateral"><div class="marca"><img class="marca-logo" src="img/logo_ev_blanco.png" alt="Elevatus Construction"><span class="marca-crm">CRM</span></div><nav></nav><button class="idioma" type="button" onclick="EVlang()">English</button>
         <div class="yo"><div class="avatar">${C.iniciales(yo.nombre)}</div><div><div class="nom">${C.e(yo.nombre)}</div><div class="car">${C.e(C.ROLES[yo.rol])} · ${C.e(yo.area)}</div></div>
         <button id="btn-salir" title="Cerrar sesión">${C.icon('salir')}</button></div></aside>
       <div class="velo"></div>

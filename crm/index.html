@@ -8,7 +8,7 @@
 <link rel="icon" href="img/emblema_ev.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/crm.css?v=1">
+<link rel="stylesheet" href="css/crm.css?v=2">
 </head>
 <body>
 <div id="raiz"></div>
@@ -18,7 +18,7 @@
   document.documentElement.lang = window.EV_LANG;
   window.EVlang = function () { localStorage.setItem('ev_lang', window.EV_LANG === 'es' ? 'en' : 'es'); location.reload(); };
   var dir = window.EV_LANG === 'es' ? 'js-es/' : 'js/';
-  ['datos.js', 'base.js', 'vistas.js', 'vistas2.js'].forEach(function (f) { document.write('<script src="' + dir + f + '?v=1"><\/script>'); });
+  ['datos.js', 'base.js', 'vistas.js', 'vistas2.js'].forEach(function (f) { document.write('<script src="' + dir + f + '?v=2"><\/script>'); });
 </script>
 <script>
   CRM.iniciar();

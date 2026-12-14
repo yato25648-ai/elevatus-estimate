@@ -312,6 +312,9 @@ dialog.dlg::backdrop{background:rgba(10,20,34,.5)}
   body{background:#fff}.panel{box-shadow:none;break-inside:avoid}
 }
 
+/* Elevatus: logo completo en la barra lateral */
+.lateral .marca{gap:14px}.lateral .marca img.marca-logo{height:auto;width:148px;display:block}.marca-crm{font:700 11px Archivo,Inter,sans-serif;letter-spacing:.3em;color:#e7b46a;border-left:1px solid #2c3a4b;padding:4px 0 4px 13px;line-height:1}
+
 /* Elevatus: botón de idioma */
 .lateral .idioma{margin:0 16px 16px;padding:8px 12px;border-radius:6px;border:1px solid var(--navy3);background:transparent;color:#c9d4de;font-size:12.5px;cursor:pointer;text-align:left}
 .lateral .idioma:hover{background:var(--navy2);color:#fff}
