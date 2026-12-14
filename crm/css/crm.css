@@ -312,6 +312,9 @@ dialog.dlg::backdrop{background:rgba(10,20,34,.5)}
   body{background:#fff}.panel{box-shadow:none;break-inside:avoid}
 }
 
+/* Elevatus: el ingreso ocupa toda la pantalla */
+.ingreso{min-height:100vh;min-height:100dvh}.ingreso-marca .logo{width:260px;max-width:70%;height:auto}
+
 /* Elevatus: logo completo en la barra lateral */
 .lateral .marca{gap:14px}.lateral .marca img.marca-logo{height:auto;width:148px;display:block}.marca-crm{font:700 11px Archivo,Inter,sans-serif;letter-spacing:.3em;color:#e7b46a;border-left:1px solid #2c3a4b;padding:4px 0 4px 13px;line-height:1}
 
