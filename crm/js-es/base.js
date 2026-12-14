@@ -313,7 +313,7 @@
       <div class="fila"><div class="campo"><label>Nombre completo o empresa *</label><input name="nombre" required></div>
       <div class="campo"><label>Teléfono celular *</label><input name="telefono" required inputmode="tel" placeholder="300 000 0000"></div></div>
       <div class="fila"><div class="campo"><label>Correo</label><input name="correo" type="email"></div><div class="campo"><label>Ciudad o municipio</label><input name="ciudad"></div></div>
-      <div class="fila"><div class="campo"><label>Solución de interés</label><select name="solucion">${C.opciones(['Roof replacement', 'Storm damage / insurance claim', 'Roof repair', 'Siding', 'Gutters', 'Commercial roofing'], '', 'Seleccionar')}</select></div>
+      <div class="fila"><div class="campo"><label>Servicio que necesita</label><select name="solucion">${C.opciones(['Roof replacement', 'Storm damage / insurance claim', 'Roof repair', 'Siding', 'Gutters', 'Commercial roofing'], '', 'Seleccionar')}</select></div>
       <div class="campo"><label>Fuente</label><select name="fuente">${C.opciones(['Llamada entrante', 'WhatsApp directo', 'Instagram', 'Referido', 'Feria o evento', 'Visita a oficina', 'Google', 'Aliado corporativo'], 'Referido')}</select></div></div>
       <div class="fila"><div class="campo"><label>Etapa</label><select name="etapa">${C.opcEtapas('nuevo')}</select></div>
       <div class="campo"><label>Valor estimado (USD)</label><input name="valor" inputmode="numeric" placeholder="0"></div></div>

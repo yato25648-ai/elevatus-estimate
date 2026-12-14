@@ -177,7 +177,7 @@
   C.vistas.importar = () => {
     if (!C.esCoord()) { cont().innerHTML = `<div class="panel vacio">${I('candado')}<h3>Solo coordinadores y administradores pueden importar</h3></div>`; return; }
     imp = imp || { paso: 1 };
-    const campos = { nombre: 'Nombre', telefono: 'Teléfono', correo: 'Correo', ciudad: 'Ciudad', solucion: 'Solución o interés', factura: 'Factura', notas: 'Notas' };
+    const campos = { nombre: 'Nombre', telefono: 'Teléfono', correo: 'Correo', ciudad: 'Ciudad', solucion: 'Servicio o interés', factura: 'Seguro', notas: 'Notas' };
     let html = '';
     if (imp.paso === 1) html = `<div class="panel pb"><label class="zona-archivo" for="imp-f">${I('subir', 34)}<h3 style="margin:10px 0 4px">Sube el Excel o CSV con la base de clientes</h3><p style="margin:0">Archivos .xlsx, .xls o .csv. La primera fila debe tener los títulos de las columnas.</p></label>
         <input type="file" id="imp-f" accept=".xlsx,.xls,.csv" class="oculto"><p class="peq mute" style="margin-top:14px">El sistema normaliza los teléfonos a +1, descarta los inválidos y no duplica clientes que ya existan (a esos solo les agrega la etiqueta del lote).</p></div>`;
@@ -291,7 +291,7 @@
         ${admin ? `<div class="panel kpi"><div class="et">Costo por lead</div><div class="v">${M.inv ? C.dinero(M.cpl) : '—'}</div><div class="d">${M.inv ? delta(M.cpl, P.cpl, true) : '<span class="mute">Registra la inversión</span>'}</div></div>` : ''}
         <div class="panel kpi"><div class="et">% de agendamiento</div><div class="v">${Math.round(M.pAg)}%</div><div class="d">${M.agendados} con cita${P.pAg ? ' · ' + delta(M.pAg, P.pAg) : ''}</div></div>
         <div class="panel kpi"><div class="et">Tasa de asistencia</div><div class="v">${M.citas ? Math.round(M.pAsis) + '%' : '—'}</div><div class="d mute">${M.asis} asistieron de ${M.citas} citas</div></div>
-        <div class="panel kpi"><div class="et">Facturación proyectada</div><div class="v">${C.dineroCorto(proyectada)}</div><div class="d mute">${abiertas.length} oportunidades abiertas, ponderado</div></div>
+        <div class="panel kpi"><div class="et">Ventas proyectadas</div><div class="v">${C.dineroCorto(proyectada)}</div><div class="d mute">${abiertas.length} oportunidades abiertas, ponderado</div></div>
         <div class="panel kpi"><div class="et">Ventas cerradas</div><div class="v">${C.dineroCorto(M.real)}</div><div class="d">${M.ganadas} proyectos${P.real ? ' · ' + delta(M.real, P.real) : ''}</div></div>
         ${admin ? `<div class="panel kpi"><div class="et">ROI acumulado</div><div class="v">${roi == null ? '—' : Math.round(roi) + '%'}</div><div class="d mute">${C.dineroCorto(realTotal)} vendido sobre ${C.dineroCorto(invTotal)} invertido</div></div>` : ''}
         <div class="panel kpi"><div class="et">Primera respuesta</div><div class="v">${M.tResp == null ? '—' : M.tResp < 60 ? Math.round(M.tResp) + ' min' : (M.tResp / 60).toFixed(1) + ' h'}</div><div class="d mute">Promedio desde que llega el lead</div></div>
@@ -307,7 +307,7 @@
     $('#r-per').onchange = ev => { FR.periodo = ev.target.value; C.render(); }; $('#r-resp').onchange = ev => { FR.resp = ev.target.value; C.render(); }; $('#r-area').onchange = ev => { FR.area = ev.target.value; C.render(); };
     $('#r-imp').onclick = () => { if (FR.periodo !== '7') { FR.periodo = '7'; C.render(); } setTimeout(() => window.print(), 200); };
     $('#r-csv').onclick = () => C.csv('reporte-star-peak-' + C.hoyISO() + '.csv', [['Indicador', 'Periodo actual', 'Periodo anterior'], ['Leads', M.n, P.n], ...(admin ? [['Inversión', Math.round(M.inv), Math.round(P.inv)], ['Costo por lead', Math.round(M.cpl), Math.round(P.cpl)]] : []),
-      ['% agendamiento', Math.round(M.pAg), Math.round(P.pAg)], ['Tasa de asistencia', Math.round(M.pAsis), Math.round(P.pAsis)], ['Ventas cerradas', M.real, P.real], ['Proyectos ganados', M.ganadas, P.ganadas], ['Facturación proyectada', Math.round(proyectada), ''], ...(admin ? [['ROI acumulado %', roi == null ? '' : Math.round(roi), '']] : []),
+      ['% agendamiento', Math.round(M.pAg), Math.round(P.pAg)], ['Tasa de asistencia', Math.round(M.pAsis), Math.round(P.pAsis)], ['Ventas cerradas', M.real, P.real], ['Proyectos ganados', M.ganadas, P.ganadas], ['Ventas proyectadas', Math.round(proyectada), ''], ...(admin ? [['ROI acumulado %', roi == null ? '' : Math.round(roi), '']] : []),
       [], ['Fuente', 'Leads', 'Agendados', 'Ganados'], ...porFuente.map(([k, ls]) => [k, ls.length, ls.filter(l => C.ETAPAS.indexOf(l.etapa) >= 2).length, ls.filter(l => l.estado === 'ganada').length])]);
   };
 

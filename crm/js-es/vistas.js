@@ -71,7 +71,7 @@
 
   /* ================= CONTACTOS ================= */
   const F = C.filtrosContactos = { q: '', etapa: '', estado: 'abierta', area: '', resp: '', sol: '', temp: '', canal: '', etiqueta: '', desde: '', hasta: '', orden: 'creado', dir: -1, pag: 0, sel: new Set(), lista: '' };
-  const COLS = { telefono: 'Teléfono', etapa: 'Etapa', responsable: 'Responsable', area: 'Área', valor: 'Valor', temperatura: 'Temperatura', solucion: 'Solución', ciudad: 'Ciudad', fuente: 'Fuente', creado: 'Creado', actividad: 'Última actividad' };
+  const COLS = { telefono: 'Teléfono', etapa: 'Etapa', responsable: 'Responsable', area: 'Área', valor: 'Valor', temperatura: 'Temperatura', solucion: 'Servicio', ciudad: 'Ciudad', fuente: 'Fuente', creado: 'Creado', actividad: 'Última actividad' };
   let colsVis = JSON.parse(localStorage.getItem('ev_crm_cols') || 'null') || ['telefono', 'etapa', 'responsable', 'area', 'valor', 'temperatura', 'fuente', 'creado'];
   function ultimaActividad(l) {
     const p = C.ix.porLead[l.id] || {}; let u = l.creado;
@@ -127,7 +127,7 @@
           <select data-f="estado">${C.opciones(C.ESTADOS, F.estado, 'Todos los estados')}</select>
           <select data-f="resp"><option value="">Todos los responsables</option><option value="_yo"${F.resp === '_yo' ? ' selected' : ''}>Mis clientes</option><option value="_sin"${F.resp === '_sin' ? ' selected' : ''}>Sin asignar</option>${C.S.usuarios.map(u => `<option value="${u.id}"${F.resp === u.id ? ' selected' : ''}>${e(u.nombre)}</option>`).join('')}</select>
           <select data-f="area">${C.opciones(C.AREAS, F.area, 'Todas las áreas')}</select>
-          <select data-f="sol">${C.opciones(sols, F.sol, 'Todas las soluciones')}</select>
+          <select data-f="sol">${C.opciones(sols, F.sol, 'Todos los servicios')}</select>
           <select data-f="temp">${C.opciones(C.TEMP, F.temp, 'Temperatura')}</select>
           <select data-f="canal">${C.opciones(canales, F.canal, 'Todas las fuentes')}</select>
           <select data-f="etiqueta">${C.opciones(C.nombresEtiquetas(), F.etiqueta, 'Etiqueta')}</select>
@@ -171,7 +171,7 @@
     cont().querySelectorAll('[data-m]').forEach(b => b.onclick = () => masiva(b.dataset.m));
   };
   function exportar(filas) {
-    C.csv('contactos-star-peak-' + C.hoyISO() + '.csv', [['Nombre', 'Teléfono', 'Correo', 'Ciudad', 'Solución', 'Factura', 'Etapa', 'Estado', 'Área', 'Responsable', 'Valor', 'Probabilidad', 'Temperatura', 'Fuente', 'Etiquetas', 'Creado'],
+    C.csv('contactos-star-peak-' + C.hoyISO() + '.csv', [['Nombre', 'Teléfono', 'Correo', 'Ciudad', 'Servicio', 'Seguro', 'Etapa', 'Estado', 'Área', 'Responsable', 'Valor', 'Probabilidad', 'Temperatura', 'Fuente', 'Etiquetas', 'Creado'],
       ...filas.map(l => [l.nombre, l.telefono, l.correo, l.ciudad, l.solucion, l.factura, C.etapaNom(l.etapa), C.ESTADOS[l.estado], l.area, C.nomUsuario(l.responsable), l.valor, l.probabilidad, C.TEMP[l.temperatura] || '', C.fuente(l), l.etiquetas.join(', '), C.fFecha(l.creado)])]);
   }
   function masiva(acc) {
@@ -232,8 +232,8 @@
         <dl class="dl"><dt>Teléfono</dt><dd>${e(l.telefono)}</dd><dt>Correo</dt><dd>${e(l.correo || '—')}</dd><dt>Ciudad</dt><dd>${e(l.ciudad || '—')}</dd>
         <dt>Fuente</dt><dd>${e(C.canalFuente(l))}</dd>${l.tracking && l.tracking.utm_campaign ? `<dt>Campaña</dt><dd class="peq">${e(l.tracking.utm_campaign)}</dd>` : ''}${l.tracking && l.tracking.utm_content ? `<dt>Anuncio</dt><dd class="peq">${e(l.tracking.utm_content)}</dd>` : ''}
         <dt>Creado</dt><dd>${C.fFechaHora(l.creado)}</dd></dl></div>
-      <div class="seccion"><h3>Proyecto</h3><dl class="dl"><dt>Solución</dt><dd>${e(C.solCorta(l.solucion))}</dd><dt>Inmueble</dt><dd>${e(l.inmueble || '—')}</dd>
-        <dt>Factura de luz</dt><dd>${e(l.factura || '—')}</dd><dt>Plazo</dt><dd>${e(l.plazo || '—')}</dd>
+      <div class="seccion"><h3>Proyecto</h3><dl class="dl"><dt>Servicio</dt><dd>${e(C.solCorta(l.solucion))}</dd><dt>Tipo de vivienda</dt><dd>${e(l.inmueble || '—')}</dd>
+        <dt>Reclamo al seguro</dt><dd>${e(l.factura || '—')}</dd><dt>Para cuándo</dt><dd>${e(l.plazo || '—')}</dd>
         ${campos.map(c => `<dt>${e(c.nombre)}</dt><dd>${e(p[c.clave] || '—')}</dd>`).join('')}</dl></div>
       <div class="seccion"><h3>Etiquetas <button class="btn chico plano" id="b-etq">${I('etiqueta', 14)}Editar</button></h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap">${l.etiquetas.length ? l.etiquetas.map(t => `<span class="chip tag">${e(t)}</span>`).join('') : '<span class="mute peq">Sin etiquetas</span>'}</div></div></div>`;
@@ -368,8 +368,8 @@
     C.dialogo('Editar datos del cliente', `
       <div class="fila"><div class="campo"><label>Nombre *</label><input name="nombre" required value="${e(l.nombre)}"></div><div class="campo"><label>Teléfono *</label><input name="telefono" required value="${e(l.telefono)}"></div></div>
       <div class="fila"><div class="campo"><label>Correo</label><input name="correo" value="${e(l.correo || '')}"></div><div class="campo"><label>Ciudad</label><input name="ciudad" value="${e(l.ciudad || '')}"></div></div>
-      <div class="fila"><div class="campo"><label>Solución</label><input name="solucion" value="${e(l.solucion || '')}"></div><div class="campo"><label>Inmueble</label><input name="inmueble" value="${e(l.inmueble || '')}"></div></div>
-      <div class="fila"><div class="campo"><label>Factura de luz</label><input name="factura" value="${e(l.factura || '')}"></div><div class="campo"><label>Plazo</label><input name="plazo" value="${e(l.plazo || '')}"></div></div>
+      <div class="fila"><div class="campo"><label>Servicio</label><input name="solucion" value="${e(l.solucion || '')}"></div><div class="campo"><label>Tipo de vivienda</label><input name="inmueble" value="${e(l.inmueble || '')}"></div></div>
+      <div class="fila"><div class="campo"><label>Reclamo al seguro</label><input name="factura" value="${e(l.factura || '')}"></div><div class="campo"><label>Para cuándo</label><input name="plazo" value="${e(l.plazo || '')}"></div></div>
       ${campos.length ? `<h3 style="margin:6px 0 10px">Campos del proyecto</h3><div class="rejilla g2" style="gap:0 12px">${campos.map(c => `<div class="campo"><label>${e(c.nombre)}</label><input name="p_${e(c.clave)}" ${c.tipo === 'numero' ? 'inputmode="decimal"' : c.tipo === 'fecha' ? 'type="date"' : ''} value="${e(p[c.clave] || '')}"></div>`).join('')}</div>` : ''}`, {
       ancho: true, alGuardar: d => {
         const proyecto = {}; Object.keys(d).filter(k => k.startsWith('p_')).forEach(k => { proyecto[k.slice(2)] = d[k]; delete d[k]; });
@@ -426,7 +426,7 @@
         <input id="fo-q" placeholder="Buscar" value="${e(FO.q)}" style="flex:1;min-width:160px">
         <select data-fo="estado">${C.opciones({ abierta: 'Abiertas', ganada: 'Ganadas', perdida: 'Perdidas', abandonada: 'Abandonadas', todas: 'Todas' }, FO.estado)}</select>
         <select data-fo="resp"><option value="">Todo el equipo</option><option value="_yo"${FO.resp === '_yo' ? ' selected' : ''}>Mis oportunidades</option>${C.S.usuarios.map(u => `<option value="${u.id}"${FO.resp === u.id ? ' selected' : ''}>${e(u.nombre)}</option>`).join('')}</select>
-        <select data-fo="area">${C.opciones(C.AREAS, FO.area, 'Todas las áreas')}</select><select data-fo="sol">${C.opciones(sols, FO.sol, 'Todas las soluciones')}</select></div></div>
+        <select data-fo="area">${C.opciones(C.AREAS, FO.area, 'Todas las áreas')}</select><select data-fo="sol">${C.opciones(sols, FO.sol, 'Todos los servicios')}</select></div></div>
       ${FO.vista === 'tablero' ? `
         <div class="etapas-movil">${C.ETAPAS.map(k => `<button data-em="${k}" class="${FO.etapaMovil === k ? 'activo' : ''}">${e(C.etapaNom(k))} <span>${ops.filter(l => l.etapa === k).length}</span></button>`).join('')}</div>
         <div class="tablero">${C.ETAPAS.map(k => { const col = ops.filter(l => l.etapa === k).sort((a, b) => (Number(b.valor) || 0) - (Number(a.valor) || 0)); const v = col.reduce((s, l) => s + (Number(l.valor) || 0), 0);
